@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 Control Carro Robot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #201c06 0%, #1a1d04 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: rgb(201, 191, 191);
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-align: center;
+        }
+        h3
+        {
+            text-align: center ;
+            margin-bottom: 20px;
+
+
+        }
+
+        /* 🔘 BOTONES DE MOVIMIENTO */
+        .movement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-movement {
+            width: 100%;
+            height: 80px;
+            font-size: 24px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-movement:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .btn-movement:active {
+            transform: scale(0.95);
+        }
+
+        .btn-forward { grid-column: 2; grid-row: 1; }
+        .btn-back { grid-column: 2; grid-row: 3; }
+        .btn-left { grid-column: 1; grid-row: 2; }
+        .btn-right { grid-column: 3; grid-row: 2; }
+        .btn-stop { 
+            grid-column: 2; 
+            grid-row: 2;
+            background: rgba(255, 0, 0, 0.3);
+            font-size: 20px;
+        }
+
+        /* 🎮 BOTONES ESPECIALES */
+        .special-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        /* 📊 PANEL DE ESTADO */
+        .status-panel {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .status-value {
+            font-weight: bold;
+        }
+
+        .connection-status {
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .connected {
+            background: rgba(0, 255, 0, 0.3);
+        }
+
+        .disconnected {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .btn-movement {
+                height: 70px;
+                font-size: 20px;
+            }
+            
+            .btn-special {
+                font-size: 14px;
+                padding: 12px 8px;
+            }
+        }
+
+        /* 🎨 COLORES ESPECIALES */
+        .btn-sound { background: rgba(30, 144, 255, 0.3); border-color: rgba(30, 144, 255, 0.5); }
+        .btn-lights { background: rgba(50, 205, 50, 0.3); border-color: rgba(50, 205, 50, 0.5); }
+        .btn-dance { background: rgba(148, 0, 211, 0.3); border-color: rgba(148, 0, 211, 0.5); }
+        .btn-horn { background: rgba(255, 69, 0, 0.3); border-color: rgba(255, 69, 0, 0.5); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Control Carro Robot</h1>
+       
+        
+        <!-- 🎯 CONTROL DE MOVIMIENTO -->
+        <div class="control-section">
+            <h2>🚗 Movimiento</h2>
+            <div class="movement-grid">
+                <button class="btn-movement btn-forward" onclick="sendCommand('adelante')">↑</button>
+                <button class="btn-movement btn-left" onclick="sendCommand('izquierda')">←</button>
+                <button class="btn-movement btn-stop" onclick="sendCommand('stop')">● STOP</button>
+                <button class="btn-movement btn-right" onclick="sendCommand('derecha')">→</button>
+                <button class="btn-movement btn-back" onclick="sendCommand('atras')">↓</button>
+            </div>
+        </div>
+
+        <!-- ⚡ ACCIONES ESPECIALES -->
+        <div class="control-section">
+         
+           
+        </div>
+
+        <!-- 📊 PANEL DE ESTADO -->
+        <div class="status-panel">
+            <h2>📊 Estado del Sistema</h2>
+            <h3> ROBOTICA SEPTIMO SEMESTRE </h3>
+            <div class="status-item">
+                <span>Conexión:</span>
+                <span class="status-value" id="connectionStatus">Conectado</span>
+            </div>
+            <div class="status-item">
+                <span>Último comando:</span>
+                <span class="status-value" id="lastCommand">Ninguno</span>
+            </div>
+            <div class="status-item">
+                <span>Batería:</span>
+                <span class="status-value" id="batteryLevel">85%</span>
+            </div>
+            <div class="status-item">
+                <span>Estado:</span>
+                <span class="status-value" id="systemStatus">Listo</span>
+            </div>
+            
+            <div class="connection-status connected" id="connectionIndicator">
+                ✅ CONECTADO - Carro listo
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🌐 FUNCIÓN PRINCIPAL - ENVIAR COMANDOS
+        async function sendCommand(command) {
+            // Actualizar interfaz
+            document.getElementById('lastCommand').textContent = command;
+            document.getElementById('systemStatus').textContent = 'Ejecutando...';
+            
+            try {
+                const response = await fetch('/' + command);
+                const data = await response.text();
+                
+                // Éxito
+                document.getElementById('systemStatus').textContent = 'Comando ejecutado ✓';
+                document.getElementById('connectionIndicator').className = 'connection-status connected';
+                document.getElementById('connectionIndicator').innerHTML = '✅ CONECTADO - Comando exitoso';
+                
+                console.log('✅ Comando ejecutado:', command);
+                
+            } catch (error) {
+                // Error
+                document.getElementById('systemStatus').textContent = 'Error ❌';
+                document.getElementById('connectionIndicator').className = 'connection-status disconnected';
+                document.getElementById('connectionIndicator').innerHTML = '❌ ERROR - Revisar conexión';
+                
+                console.error('❌ Error en comando:', error);
+            }
+        }
+
+        // ⌨️ CONTROLES POR TECLADO
+        document.addEventListener('keydown', function(event) {
+            switch(event.key) {
+                case 'ArrowUp':
+                    sendCommand('adelante');
+                    break;
+                case 'ArrowDown':
+                    sendCommand('atras');
+                    break;
+                case 'ArrowLeft':
+                    sendCommand('izquierda');
+                    break;
+                case 'ArrowRight':
+                    sendCommand('derecha');
+                    break;
+                case ' ':
+                    sendCommand('stop');
+                    break;
+                case '1':
+                    sendCommand('sonido');
+                    break;
+                case '2':
+                    sendCommand('luces');
+                    break;
+                case '3':
+                    sendCommand('baile');
+                    break;
+            }
+        });
+
+        // 👆 CONTROLES TÁCTILES - DETENER AL SOLTAR
+        let touchActive = false;
+
+        document.addEventListener('touchstart', function(event) {
+            touchActive = true;
+        });
+
+        document.addEventListener('touchend', function() {
+            if (touchActive) {
+                sendCommand('stop');
+                touchActive = false;
+            }
+        });
+
+        document.addEventListener('touchcancel', function() {
+            if (touchActive) {
+                sendCommand('stop');
+                touchActive = false;
+            }
+        });
+
+        // 🔄 SIMULAR ESTADO DE BATERÍA (puedes conectar con sensores reales después)
+        function simulateBattery() {
+            const batteryLevel = document.getElementById('batteryLevel');
+            let level = 85; // Nivel inicial
+            
+            setInterval(() => {
+                // Simular descarga lenta
+                level = Math.max(10, level - 0.1);
+                batteryLevel.textContent = Math.round(level) + '%';
+            }, 10000); // Actualizar cada 10 segundos
+        }
+
+        // Iniciar simulación de batería
+        simulateBattery();
+
+        // 📱 DETECTAR TIPO DE DISPOSITIVO
+        function detectDevice() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            if (isMobile) {
+                document.body.style.cursor = 'pointer';
+            }
+        }
+
+        detectDevice();
+
+        console.log('🎮 Control carro inicializado correctamente');
+        console.log('⌨️ Controles: Flechas = movimiento, Espacio = stop, 1/2/3 = acciones especiales');
+    </script>
+</body>
+</html>
